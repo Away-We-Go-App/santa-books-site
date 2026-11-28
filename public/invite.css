@@ -1,0 +1,53 @@
+.invite-page {
+  background: radial-gradient(ellipse at 50% 38%, #fcf8eb, #f7f0db 70%);
+  padding-top: clamp(24px, 4vh, 44px);
+}
+.invite-page .brand img { width: clamp(162px, 20vw, 212px); }
+.invitation {
+  width: min(100%, 40rem);
+  margin: clamp(20px, 3.5vh, 40px) auto 0;
+  padding: clamp(18px, 3vh, 32px) clamp(20px, 6vw, 64px) clamp(24px, 4vh, 44px);
+  border: 1px solid #cdbb95;
+  border-radius: 8px;
+  background: #fffaf0;
+  box-shadow: 0 10px 30px #523a2110, inset 0 0 0 5px #fffaf0, inset 0 0 0 6px #e8ddc5;
+}
+.invitation [hidden] { display: none; }
+.invite-book { display: block; width: clamp(132px, 22vh, 208px); max-width: 75%; height: auto; }
+.invitation h1 {
+  margin: 9px 0 12px;
+  font-size: clamp(37px, 6vw, 60px);
+  line-height: 1.02;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+#intro { max-width: 30rem; margin: 0; font-size: clamp(19px, 2.5vw, 23px); line-height: 1.28; color: #465e4d; text-wrap: pretty; }
+#invite { width: min(100%, 23.5rem); margin-top: 24px; }
+.code-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 8px 10px 8px 16px;
+  border: 1px dashed #b8a483; border-radius: 8px; background: #f8f2e5;
+  text-align: left;
+}
+.code-label { display: block; font: 500 13px/1.45 system-ui, sans-serif; color: #665843; }
+#code { font: 650 clamp(18px, 4.5vw, 23px)/1.4 ui-monospace, monospace; letter-spacing: .07em; user-select: all; }
+#copy {
+  min-width: 64px; min-height: 44px; border: 1px solid #c7bba5; border-radius: 8px;
+  background: #fffaf0; color: #2f4937; cursor: pointer; font: 600 15px/1 system-ui, sans-serif;
+}
+#copy:hover { background: #f5ebd6; }
+#copy:focus-visible { outline: 3px solid #7a1f29; outline-offset: 3px; }
+.copy-status, .help, #store, .scan { font: 400 14px/1.5 system-ui, sans-serif; }
+.copy-status { margin: 5px 0 0; }
+.copy-status:empty { margin: 0; }
+#open { margin-top: 12px; border-radius: 9px; }
+.scan { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 18px auto 0; }
+.scan canvas { width: 98px; height: 98px; image-rendering: pixelated; }
+.scan p { margin: 0; max-width: 10.5rem; text-align: left; }
+.help { margin: 16px 0 0; color: #596858; text-wrap: pretty; }
+#store:not([hidden]) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
+.invite-page .site-footer { margin: 12px auto 0; }
+@media (max-width: 480px) {
+  .invitation { margin-top: 20px; }
+  .invite-book { width: min(40vw, 164px); }
+}
