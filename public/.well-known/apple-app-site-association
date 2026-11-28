@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["5CC3T43XKF.com.sebdeluca.SantaBooks"],
+        "components": [{ "/": "/invite/*" }]
+      }
+    ]
+  }
+}

@@ -118,3 +118,11 @@ unchanging head texture.
 
 Check delayed-asset loading, reduced motion, blocked WebP fallback, disabled JavaScript,
 and the Privacy/Terms/Support links when changing this integration.
+
+## Referral invitations
+
+`/invite/{code}` offers $15 toward a friend's first printed Christmas book. The sender earns $15 when that book goes to print. Santa's app and checkout determine eligibility. This static page keeps the eight-character gift code available for copying, opens the installed app on iPhone or iPad, and shows a scannable invitation on desktop. Opening the original link again after installation also hands the code to the app. The share preview uses the app’s holly-and-ribbon book illustration, with a generic offer and no account information.
+
+Once the [Santa Books listing](https://apps.apple.com/app/id6822586723) is public, switch `data-available` on the store link in `public/invite/index.html` to `true`. This displays the download link and post-install instructions. Keep the prelaunch message visible until then.
+
+Vercel rewrites invitation paths to the static page and serves the Santa-only Apple association file as JSON. Coordinate publication with the iOS Associated Domains entitlement and referral program activation. Check the public association endpoint returns HTTP 200 directly and verify an invitation on a physical iPhone. Run `node --test tests/invite.browser.cjs` with the same Playwright installation as the guest-photo checks.

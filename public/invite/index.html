@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f0db">
+  <meta name="robots" content="noindex, nofollow">
+  <title>A gift for your first Christmas book · Santa Books</title>
+  <meta name="description" content="A friend sent you $15 toward your first printed Christmas book.">
+  <meta property="og:title" content="$15 toward your first Christmas book">
+  <meta property="og:description" content="A gift from a friend. Turn your family's Christmas photos into a book to keep.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Santa Books">
+  <meta property="og:image" content="https://thesantabooks.com/assets/invite-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An open Christmas book with holly and a red ribbon. $15 toward your first Christmas book.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/wordmark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/eb-garamond.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/invite.css">
+</head>
+<body class="invite-page">
+  <header class="brand">
+    <a href="/" aria-label="Santa Books home"><img src="/assets/wordmark.svg" width="200" height="34" alt="Santa Books"></a>
+  </header>
+  <main class="invitation">
+    <img class="invite-book" src="/assets/invite-book.webp" width="832" height="555" alt="">
+    <h1 id="heading">$15 toward your first Christmas book</h1>
+    <p id="intro">Turn your Christmas photos into a book to keep. When your first book goes to print, your friend gets $15 toward theirs.</p>
+    <div id="invite" hidden>
+      <div class="code-row">
+        <div><span class="code-label">Your gift code</span><strong id="code"></strong></div>
+        <button id="copy" type="button" aria-label="Copy gift code">Copy</button>
+      </div>
+      <p id="copy-status" class="copy-status" role="status"></p>
+      <a id="open" class="order-open-button" hidden>Open Santa Books</a>
+      <div class="scan" id="scan" hidden>
+        <canvas id="qr" role="img" aria-label="QR code for this Santa Books invitation"></canvas>
+        <p>Open this gift on your iPhone or iPad.</p>
+      </div>
+      <p class="help" id="install">Save the code for checkout. Santa Books is coming to the App Store.</p>
+      <a id="store" data-available="false" href="https://apps.apple.com/app/id6822586723" hidden>Download on the App Store</a>
+    </div>
+    <noscript><p class="help">The eight characters at the end of your invitation link are your gift code. Enter that code at checkout in Santa Books.</p></noscript>
+  </main>
+  <footer class="site-footer"><a href="/support">Santa Books support</a></footer>
+  <script type="module" src="/invite.mjs"></script>
+</body>
+</html>
