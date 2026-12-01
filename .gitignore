@@ -3,3 +3,5 @@
 output/
 .DS_Store
 public/photos/relay.json
+public/photos/[0-9][0-9][0-9][0-9]/
+node_modules/

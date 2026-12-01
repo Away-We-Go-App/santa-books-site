@@ -1,17 +1,17 @@
 # Santa Books website
 
 A static website for `thesantabooks.com`, with Privacy, Terms, Support and guest photo requests.
-The site has no package dependencies. Its build writes the public Santa relay addresses used by invitations.
+The build writes the public relay addresses and renders static Christmas-year link previews with the bundled artwork and EB Garamond font. The recipient page has no runtime package dependencies.
 
 ## Preview
 
-From this directory, run `python3 -m http.server 4179 --directory public`.
+From this directory, run `npm ci && npm run build`, then `python3 -m http.server 4179 --directory public`.
 Open <http://localhost:4179>.
 
 ## Vercel
 
 Use a dedicated Santa Books project with root directory `.` (the repository root),
-framework **Other**, build command `node scripts/build-photo-config.mjs`, and output directory `public`.
+framework **Other**, build command `npm run build`, and output directory `public`.
 The checked-in `vercel.json` supplies the build/output settings. Domain connection
 and production publication require approval; neither is performed by these files.
 
@@ -36,7 +36,7 @@ connections to Away We Go services.
 
 ## Guest photo requests
 
-The Santa Books app shares `/photos/#production/<token>` or `/photos/#staging/<token>`. The fragment stays in the browser. Link previews fetch generic Christmas artwork. The guest can choose photos in a mobile browser, review their selection, and send JPEG copies for temporary pickup.
+New invitations use `/photos/<year>/#production/<token>` or the equivalent staging fragment. Each supported year (1900–2200) has a static page title and JPEG preview. Preview fetches receive only the public year. The guest page uses the year and organizer returned by the invitation service. Legacy `/photos/#…` links keep their original generic preview and upload flow. The guest can choose photos in a mobile browser, review their selection, and send JPEG copies for temporary pickup.
 
 Set `SANTA_PHOTO_PROJECT_PRODUCTION` or `SANTA_PHOTO_PROJECT_STAGING` to the respective Santa Supabase **public project reference** in the website build environment, then build. Missing environments disable only their invitations. Do not put API keys or service credentials in these variables. The browser contacts only the relay selected in the built configuration. It never takes a destination URL from a guest link. Guest photos go directly to the Santa transfer service. The website host does not receive the uploads.
 
@@ -56,7 +56,7 @@ contact, account/cloud and fulfillment-retention qualifications. See
 `docs/legal-publication-review.md` for source/evidence and review/deployment gates.
 Changing or publishing policy text requires task-specific authorization.
 
-For the guest regression check, install Playwright and its Chromium and WebKit browsers outside the static publication directory. With that installation on Node's module resolution path, run `node --test tests/photo-request.browser.cjs`. Set `CHROME_CHANNEL=chrome` to use an installed Google Chrome. The test starts its own loopback server and substitutes the transfer endpoint.
+For the guest regression check, install Playwright and its Chromium and WebKit browsers outside the static publication directory. After running the site build, with that installation on Node's module resolution path, run `node --test tests/photo-request.browser.cjs`. Set `CHROME_CHANNEL=chrome` to use an installed Google Chrome. The test starts its own loopback server and substitutes the transfer endpoint.
 
 ## Order email links
 

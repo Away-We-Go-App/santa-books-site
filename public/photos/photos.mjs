@@ -162,7 +162,7 @@ async function openInvite() {
   const match = /^#(staging|production)\/([a-zA-Z0-9_-]{43})$/.exec(location.hash);
   if (!match) { el('intro').textContent = 'Open the full invitation from the person asking for photos.'; return; }
   try {
-    const config = await fetch('./relay.json', { cache: 'no-store', credentials: 'omit' }).then(response => response.json());
+    const config = await fetch('/photos/relay.json', { cache: 'no-store', credentials: 'omit' }).then(response => response.json());
     relay = config[match[1]];
     if (!relay || !/^https:\/\/[a-z0-9]{20}\.supabase\.co\/functions\/v1\/santa-photo-requests$/.test(relay)) throw new Error();
     token = match[2];

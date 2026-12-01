@@ -50,7 +50,12 @@ for (const [engine, browserType] of Object.entries({ chromium, webkit })) {
         }
         return closed ? route.fulfill({ status: 410 }) : route.fulfill({ json: { year: 2025, ownerName: 'Alex' } });
       });
-      await page.goto(origin + '/photos/#production/' + 'A'.repeat(43));
+      const fragment = '#production/' + 'A'.repeat(43);
+      await page.goto(origin + '/photos/' + fragment);
+      await page.getByRole('heading', { name: 'Christmas 2025', exact: true }).waitFor();
+      // The public year selects the preview. Only the invitation defines the guest's destination.
+      await page.goto(origin + '/photos/2024/' + fragment);
+      await page.getByRole('heading', { name: 'Christmas 2025', exact: true }).waitFor();
       await page.getByRole('button', { name: 'Choose photos', exact: true }).waitFor();
       const sample = await readFile(path.join(root, 'assets/christmas-motion/poster.webp'));
       await page.locator('#files').setInputFiles(['one.webp', 'two.webp'].map(name =>
