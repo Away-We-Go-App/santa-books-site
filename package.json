@@ -1,0 +1,10 @@
+{
+  "name": "santa-books-site",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-photo-config.mjs && node scripts/build-photo-previews.mjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1"
+  }
+}
