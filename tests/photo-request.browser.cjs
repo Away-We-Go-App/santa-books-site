@@ -28,12 +28,13 @@ before(async () => {
 after(() => new Promise(resolve => server.close(resolve)));
 
 for (const [engine, browserType] of Object.entries({ chromium, webkit })) {
-  test(`${engine} sends selected photos and retries only the missing receipt`, async () => {
+  test(`${engine} recovers from partial uploads by retrying or removing the failed photo`, async () => {
     const browser = await browserType.launch(engine === 'chromium' && process.env.CHROME_CHANNEL ?
       {channel: process.env.CHROME_CHANNEL} : {});
     try {
       const page = await browser.newPage({ viewport: { width: 393, height: 852 }, isMobile: true });
       const ids = [];
+      let failAt = 2;
       let closed = false;
       await page.route('**/photos/relay.json', route => route.fulfill({ json: { production: relay } }));
       await page.route(relay + '*', async route => {
@@ -45,7 +46,7 @@ for (const [engine, browserType] of Object.entries({ chromium, webkit })) {
           assert.equal(request.headers()['content-type'], 'image/jpeg');
           assert.equal(decodeURIComponent(request.headers()['x-sender-name']), 'June');
           ids.push(request.headers()['x-photo-id']);
-          return ids.length === 2 ? route.fulfill({ status: 503 }) :
+          return ids.length === failAt ? route.fulfill({ status: 503 }) :
             route.fulfill({ json: { expiresAt: '2026-12-28T12:00:00Z' } });
         }
         return closed ? route.fulfill({ status: 410 }) : route.fulfill({ json: { year: 2025, ownerName: 'Alex' } });
@@ -75,9 +76,30 @@ for (const [engine, browserType] of Object.entries({ chromium, webkit })) {
       assert.match(await page.locator('#status').innerText(), /Sent 2 photos to Alex/);
       await page.locator('#again').click();
       assert.equal(await page.locator('#name').inputValue(), 'June');
-      await page.locator('#files').setInputFiles(Array.from({ length: 21 }, (_, i) =>
+      // A failure beyond the six visible thumbnails must be actionable without expanding.
+      ids.length = 0;
+      failAt = 7;
+      const select = length => page.locator('#files').setInputFiles(Array.from({ length }, (_, i) =>
         ({ name: `photo-${i}.webp`, buffer: sample, mimeType: 'image/webp' })));
+      await select(8);
+      await page.getByRole('button', { name: 'Send 8 photos' }).click();
+      await page.getByRole('button', { name: 'Retry 1 photo', exact: true }).waitFor();
       const thumbnails = page.locator('#selection li');
+      assert.equal(await thumbnails.count(), 6);
+      assert.match(await thumbnails.first().innerText(), /Could not send/);
+      await select(1);
+      assert.match(await page.locator('#status').innerText(), /2 photos still need/);
+      await page.getByRole('button', { name: 'Remove photo 9' }).click();
+      assert.match(await page.locator('#status').innerText(), /1 photo still needs/);
+      await page.getByRole('button', { name: 'Remove photo 7' }).click();
+      const receipt = await page.locator('#status').innerText();
+      assert.match(receipt, /Sent 7 photos to Alex.*downloaded until/);
+      assert.doesNotMatch(receipt, /still need/);
+      assert.equal(await page.locator('#send').isVisible(), false);
+      assert.equal(ids.length, 8);
+      await page.getByRole('button', { name: 'Send more photos' }).click();
+
+      await select(21);
       assert.equal(await thumbnails.count(), 6);
       const send = page.getByRole('button', { name: 'Send 21 photos' });
       const bounds = await send.boundingBox();

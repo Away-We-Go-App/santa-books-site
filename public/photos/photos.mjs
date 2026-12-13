@@ -24,10 +24,13 @@ async function call(options, upload = false) {
 
 function render() {
   const pending = entries.filter(entry => !entry.expires);
-  const delivered = entries.filter(entry => entry.expires).length;
+  const delivered = entries.length - pending.length;
+  // Prioritize unsent photos in the grid without changing upload order or photo numbers.
+  const ordered = pending.concat(entries.filter(entry => entry.expires));
   if (entries.length <= collapsedSelectionCount) selectionExpanded = false;
-  const visibleEntries = selectionExpanded ? entries : entries.slice(0, collapsedSelectionCount);
-  el('selection').replaceChildren(...visibleEntries.map((entry, index) => {
+  const visibleEntries = selectionExpanded ? ordered : ordered.slice(0, collapsedSelectionCount);
+  el('selection').replaceChildren(...visibleEntries.map(entry => {
+    const index = entries.indexOf(entry);
     const item = document.createElement('li');
     const image = document.createElement('img');
     image.src = entry.preview;
@@ -43,7 +46,7 @@ function render() {
       remove.type = 'button';
       remove.textContent = '×';
       remove.setAttribute('aria-label', `Remove photo ${index + 1}`);
-      remove.onclick = () => { URL.revokeObjectURL(entry.preview); entries.splice(index, 1); render(); };
+      remove.onclick = () => { URL.revokeObjectURL(entry.preview); entries.splice(index, 1); updateSelection(); };
       item.append(remove);
     }
     return item;
@@ -85,12 +88,13 @@ function receipt() {
 el('choose').onclick = () => el('files').click();
 el('selection-toggle').onclick = () => { selectionExpanded = !selectionExpanded; render(); el('selection-toggle').focus(); };
 el('files').onchange = () => {
-  for (const file of el('files').files) {
-    if (entries.length >= 100) { el('status').textContent = 'Choose up to 100 photos per batch.'; break; }
+  const files = Array.from(el('files').files);
+  const available = 100 - entries.length;
+  for (const file of files.slice(0, available)) {
     entries.push({ file, id: crypto.randomUUID(), preview: URL.createObjectURL(file) });
   }
   el('files').value = '';
-  render();
+  updateSelection(files.length > available ? 'Choose up to 100 photos per batch.' : '');
 };
 el('name').oninput = () => { el('name-error').textContent = ''; };
 
@@ -135,19 +139,23 @@ el('request').onsubmit = async event => {
     }
   } finally {
     sending = false;
-    render();
+    updateSelection();
   }
+};
+
+// Removing the last unsent photo completes the same batch as a successful retry.
+function updateSelection(notice = '') {
+  const hasResults = entries.some(entry => entry.expires || entry.error);
+  el('status').textContent = [hasResults && receipt(), notice].filter(Boolean).join('\n');
   const complete = entries.length > 0 && entries.every(entry => entry.expires);
-  el('status').textContent = receipt();
   if (complete || closed) {
     el('request').hidden = true;
     el('again').hidden = closed;
     for (const entry of entries) URL.revokeObjectURL(entry.preview);
     entries.length = 0;
-    selectionExpanded = false;
-    render();
   }
-};
+  render();
+}
 
 el('again').onclick = () => {
   el('status').textContent = '';
