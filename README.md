@@ -36,6 +36,10 @@ connections to Away We Go services.
 
 ## Guest photo requests
 
+The form in `public/photos/index.html`, upload controller, control styles, JPEG and retry modules, and their unit tests come from [the shared guest package](https://github.com/Away-We-Go-App/travel-stack-ios/tree/main/packages/photo-requests-web). Make shared changes there, run `node sync.mjs` and check both sites with `node sync.mjs --check`. The build checks the pinned digest with `node scripts/check-photo-request.mjs index.html` before generating the year pages. Keep Santa’s year and service validation in `public/photos/brand.mjs` and the Christmas design in the shell and `photos.css`.
+
+An uncertain response pauses the batch. Guests can retry the missing confirmations with the same bytes. Removing an uncertain photo or encountering a closed request after a lost response prompts the guest to check what arrived before resending. Reloading discards unsent files.
+
 New invitations use `/photos/<year>/#production/<token>` or the equivalent staging fragment. Each supported year (1900–2200) has a static page title and JPEG preview. Preview fetches receive only the public year. The guest page uses the year and organizer returned by the invitation service. Legacy `/photos/#…` links keep their original generic preview and upload flow. The guest can choose photos in a mobile browser, review their selection, and send JPEG copies for temporary pickup.
 
 Set `SANTA_PHOTO_PROJECT_PRODUCTION` or `SANTA_PHOTO_PROJECT_STAGING` to the respective Santa Supabase **public project reference** in the website build environment, then build. Missing environments disable only their invitations. Do not put API keys or service credentials in these variables. The browser contacts only the relay selected in the built configuration. It never takes a destination URL from a guest link. Guest photos go directly to the Santa transfer service. The website host does not receive the uploads.

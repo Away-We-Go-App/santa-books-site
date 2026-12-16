@@ -11,6 +11,7 @@
   <meta property="og:image" content="https://thesantabooks.com/assets/christmas-motion/poster.webp">
   <title>Christmas photo request · Santa Books</title>
   <link rel="icon" href="/assets/wordmark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/photos/controls.css">
   <link rel="stylesheet" href="/photos/photos.css">
 </head>
 <body>
@@ -18,27 +19,40 @@
     <img class="wordmark" src="/assets/wordmark.svg" alt="Santa Books">
     <img class="art" src="/assets/christmas-motion/poster.webp" alt="" width="2000" height="1280">
     <h1 id="occasion">Christmas photos</h1>
+    <!-- shared-photo-request e88eba353e30f5d8c5f968999cb4038f4b2553c1104bd773ac066c1446c22b34 -->
     <p id="intro">Opening your invitation…</p>
     <noscript>Turn on JavaScript to choose and send photos.</noscript>
-    <p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <div id="status">
+      <div id="transfer" hidden>
+        <h2 id="sending-title" tabindex="-1"></h2>
+        <progress id="progress" aria-hidden="true"></progress>
+      </div>
+      <p id="message" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
+      <p id="keep-open" hidden>Keep this page open.</p>
+      <section id="receipt" hidden>
+        <h2 id="receipt-title" tabindex="-1" aria-describedby="receipt-detail"></h2>
+        <p id="receipt-detail"></p>
+      </section>
+    </div>
     <form id="request" hidden>
       <input id="files" type="file" multiple accept="image/*" hidden>
-      <div id="selection-summary" hidden>
-        <span id="selection-count" aria-live="polite"></span>
-        <button type="button" id="selection-toggle" aria-controls="selection" aria-expanded="false" hidden>Show all</button>
-      </div>
-      <div id="review" hidden>
-        <label for="name">Your name or nickname</label>
-        <input id="name" type="text" autocomplete="given-name" autocapitalize="words" required aria-describedby="name-error">
-        <span id="name-error" role="alert"></span>
-        <p id="consent"></p>
-        <button id="send" type="submit">Send photos</button>
+      <div class="selection-actions">
+        <span id="selection-count" aria-live="polite" hidden></span>
+        <button type="button" id="choose">Choose photos</button>
       </div>
       <ul id="selection" aria-label="Selected photos"></ul>
-      <button type="button" id="choose">Choose photos</button>
+      <button type="button" id="selection-toggle" aria-controls="selection" aria-expanded="false" hidden>Show all</button>
+      <div id="review" hidden>
+        <label for="name">Your name or nickname</label>
+        <input id="name" type="text" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" required aria-describedby="name-error">
+        <span id="name-error" role="alert"></span>
+        <p id="consent"></p>
+        <button id="send" type="button" aria-describedby="consent">Send photos</button>
+      </div>
     </form>
     <button id="again" type="button" hidden>Send more photos</button>
     <button id="reload" type="button" hidden>Try again</button>
+    <!-- end-shared-photo-request -->
   </main>
   <script src="/photos/photos.mjs" type="module"></script>
 </body></html>
